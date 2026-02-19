@@ -21,14 +21,15 @@ TIE/
 │   └── best_model_search.npz     # Best model from hyperparameter search (c=0.1, reg=0.01)
 ├── notebooks/
 │   └── main.ipynb                 # Jupyter notebook for experimentation
+├── scripts/                       # Standalone training, evaluation, and inference scripts
+│   ├── create_model.py            # Train and export a model quickly (no HP search)
+│   ├── train_and_evaluate.py      # Train and evaluate model metrics (Precision/Recall/NDCG)
+│   ├── test_inference.py          # Run inference from a saved .npz model
+│   └── test_best_model_inference.py  # Run inference using the best HP-search model
 ├── src/
 │   ├── tie/                       # Core Python package (engine, recommenders, etc.)
 │   └── tie-web-interface/         # Vue.js web application
 │
-├── create_model.py                # Train and export a model quickly (no HP search)
-├── train_and_evaluate.py          # Train and evaluate model metrics (Precision/Recall/NDCG)
-├── test_inference.py              # Run inference from a saved .npz model
-├── test_best_model_inference.py   # Run inference using the best HP-search model
 ├── evaluation_results.csv         # Evaluation results from our training run
 └── pyproject.toml                 # Python dependency config (Poetry)
 ```
@@ -58,7 +59,7 @@ poetry install
 Trains a WALS model with known-good hyperparameters and saves to `models/trained_model_wals.npz`:
 
 ```bash
-poetry run python create_model.py
+poetry run python scripts/create_model.py
 ```
 
 ### 2. Train with Full Hyperparameter Search (Best Model)
@@ -77,7 +78,7 @@ poetry run python src/tie/cli.py \
 Calculates Precision, Recall, and NDCG at k={10, 20, 50}:
 
 ```bash
-poetry run python train_and_evaluate.py
+poetry run python scripts/train_and_evaluate.py
 ```
 
 **Results (WALS, dim=4, epochs=25):**
@@ -94,10 +95,10 @@ Load a saved model and predict techniques from a set of observed ones:
 
 ```bash
 # From the quick-trained model
-poetry run python test_inference.py
+poetry run python scripts/test_inference.py
 
 # From the best (hyperparameter-searched) model
-poetry run python test_best_model_inference.py
+poetry run python scripts/test_best_model_inference.py
 ```
 
 **Example Input:** OilRig threat actor techniques
