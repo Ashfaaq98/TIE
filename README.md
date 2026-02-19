@@ -24,8 +24,7 @@ TIE/
 ├── scripts/                       # Standalone training, evaluation, and inference scripts
 │   ├── create_model.py            # Train and export a model quickly (no HP search)
 │   ├── train_and_evaluate.py      # Train and evaluate model metrics (Precision/Recall/NDCG)
-│   ├── test_inference.py          # Run inference from a saved .npz model
-│   └── test_best_model_inference.py  # Run inference using the best HP-search model
+│   └── run_inference.py           # Run inference from any saved .npz model (CLI)
 ├── src/
 │   ├── tie/                       # Core Python package (engine, recommenders, etc.)
 │   └── tie-web-interface/         # Vue.js web application
@@ -91,17 +90,31 @@ poetry run python scripts/train_and_evaluate.py
 
 ### 4. Run Inference
 
-Load a saved model and predict techniques from a set of observed ones:
+Load a saved model and predict the next most-likely ATT&CK techniques from a set of observed ones.
+`run_inference.py` is a unified CLI that replaces the old `test_inference.py` and `test_best_model_inference.py` scripts.
 
 ```bash
-# From the quick-trained model
-poetry run python scripts/test_inference.py
+# Default: quick-trained model (models/trained_model_wals.npz), top 10 results
+poetry run python scripts/run_inference.py
 
-# From the best (hyperparameter-searched) model
-poetry run python scripts/test_best_model_inference.py
+# Use the best hyperparameter-searched model
+poetry run python scripts/run_inference.py --best
+
+# Use a custom model path
+poetry run python scripts/run_inference.py --model path/to/your_model.npz
+
+# Control how many recommendations are shown
+poetry run python scripts/run_inference.py --best --top-k 20
 ```
 
-**Example Input:** OilRig threat actor techniques
+| Flag | Description | Default |
+|---|---|---|
+| `--model PATH` | Path to any `.npz` model file | `models/trained_model_wals.npz` |
+| `--best` | Use the best HP-search model (`models/best_model_search.npz`) | — |
+| `--top-k N` | Number of ranked technique recommendations to show | `10` |
+
+**Example Input:** OilRig threat actor techniques (hardcoded test case)
+
 **Example Output (Top 5 predictions):**
 - T1140 — Deobfuscate/Decode Files or Information
 - T1547.001 — Boot or Logon Autostart Execution: Registry Run Keys
