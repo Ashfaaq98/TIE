@@ -15,9 +15,7 @@
 </div>
 
 Give it a few [MITRE ATT&CK](https://attack.mitre.org/) techniques you have already found in an
-incident. It ranks the techniques most likely to be there but not yet discovered.
-
-Built on the [MITRE CTID Technique Inference Engine](https://github.com/center-for-threat-informed-defense/technique-inference-engine).
+incident. It ranks the techniques most likely to be there but not yet discovered. Built on the [MITRE CTID Technique Inference Engine](https://github.com/center-for-threat-informed-defense/technique-inference-engine).
 This repo adds trained models, a numpy-only serving layer, and work toward an automated hunt
 pipeline. The core model in `src/tie/` is CTID's. See [License](#license).
 
@@ -206,15 +204,11 @@ Honest list. Some are being worked on.
 
 ## Where this is going
 
-The precision problem above is why this repo exists. One in fifty suggestions being right is
-useless to a human analyst. Nobody chases fifty leads. It is workable for something that can
-check fifty leads cheaply.
-
-The plan is a loop: predict candidates, query an EDR for each, feed whatever confirms back in,
-predict again. Each pass knows more than the last. Small open weights models running locally, so
-incident data stays in house.
-
-Built in phases with a gate at each one, so a bad answer stops the work early rather than late.
+I am actively researching threat prediction using agentic hunting: TIE ranks candidate
+techniques, local agents check each one against an EDR, and whatever confirms feeds back in for
+the next pass. A model that is right one time in fifty is useless to an analyst but workable for
+something that can test fifty leads cheaply. Current work is benchmarking that combination and
+evaluating it against TIE alone and against the agents alone. No results yet.
 
 ---
 
