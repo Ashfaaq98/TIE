@@ -1,6 +1,18 @@
+<div align="center">
+
 # tie-hunt
 
-[![MITRE ATT&CK® v14.1](https://img.shields.io/badge/MITRE%20ATT%26CK®-v14.1-red)](https://attack.mitre.org/versions/v14/)
+**Predict the ATT&CK techniques you have not found yet.**
+
+[![MITRE ATT&CK v14.1](https://img.shields.io/badge/MITRE%20ATT%26CK-v14.1-E23C3C?style=flat-square)](https://attack.mitre.org/versions/v14/)
+[![Python 3.10 | 3.11](https://img.shields.io/badge/python-3.10%20%7C%203.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-4C9A2A?style=flat-square)](LICENSE.txt)
+[![Linter: ruff](https://img.shields.io/badge/linter-ruff-261230?style=flat-square&logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
+[![Model: WALS](https://img.shields.io/badge/model-WALS%20matrix%20factorization-6E4C9F?style=flat-square)](#how-it-works)
+[![Status: phase 0](https://img.shields.io/badge/status-phase%200%20complete-E28413?style=flat-square)](#where-this-is-going)
+[![Built on MITRE CTID TIE](https://img.shields.io/badge/built%20on-MITRE%20CTID%20TIE-6C757D?style=flat-square)](https://github.com/center-for-threat-informed-defense/technique-inference-engine)
+
+</div>
 
 Give it a few [MITRE ATT&CK](https://attack.mitre.org/) techniques you have already found in an
 incident. It ranks the techniques most likely to be there but not yet discovered.
