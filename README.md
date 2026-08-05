@@ -94,7 +94,6 @@ That equivalence is pinned in `tests/test_tie_serve.py`.
 
 ```
 ├── data/
-│   ├── collection/                        # OpenCTI report gathering notes
 │   ├── enrichment/attack_enrichment.json  # per technique: tactics, platforms, groups
 │   ├── stix/enterprise-attack.json        # ATT&CK 14.1 STIX bundle
 │   ├── combined_dataset_full_frequency.json   # 611 techniques, what the models use
@@ -103,10 +102,11 @@ That equivalence is pinned in `tests/test_tie_serve.py`.
 │   ├── trained_model_wals.npz             # quick train (c=0.001, reg=1e-5, 25 epochs)
 │   └── best_model_search.npz              # search winner (c=0.1, reg=0.01, 25 epochs)
 ├── notebooks/main.ipynb                   # CTID's experimentation notebook
-├── reference/
-│   ├── ts-inference/                      # CTID's TypeScript implementation, kept as a
-│   │                                      #   second opinion on the maths
-│   └── enrichment-build/                  # node scripts that regenerate the enrichment file
+├── reference/                             # CTID material kept for reference, not shipped
+│   ├── ts-inference/                      # their TypeScript implementation, a second
+│   │                                      #   opinion on the maths
+│   ├── enrichment-build/                  # node scripts that regenerate the enrichment file
+│   └── data-collection/                   # how they built the dataset from OpenCTI
 ├── scripts/
 │   ├── create_model.py                    # quick train, no search
 │   ├── train_and_evaluate.py              # precision, recall, NDCG
